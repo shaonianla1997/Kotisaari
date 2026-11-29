@@ -34,8 +34,9 @@ npm start
 
 ## 素材与许可
 
-- 天空取自 *Kloofendal 48d Partly Cloudy (Pure Sky)*，由 Greg Zaal 拍摄、Jarod Guest 编辑，采用 CC0。[Poly Haven 素材页](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)
-- 岸边草簇 *Wet-bank Grass B* 的几何体改编自 Intel Sample Library 的 *Jungle Ruins*（2024）。原作署名为 Cristiano Siqueira、Charlene Teets、Sebastian Herholz、Anton Sochenov 和 Anton Kaplanyan。[Intel 素材库](https://www.intel.com/content/www/us/en/developer/topic-technology/graphics-research/samples.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Three.js 采用 MIT 许可证。[Three.js 许可证](https://github.com/mrdoob/three.js/blob/r187/LICENSE)
-
-本仓库的项目代码与原创模型部分尚未指定许可证。
+| 内容 | 许可与署名 |
+| --- | --- |
+| 查看器代码，包括水面着色器 | 采用 MIT 许可证，版权署名为 shaonianla1997。[MIT 全文](LICENSE) |
+| 岛屿模型与河床数据 | 原创部分由 shaonianla1997 以 CC BY 4.0 发布。可以商用、修改和再分发。分享时须署名、附许可证链接并标明所作修改。模型内的 *Wet-bank Grass B* 草簇改编自 Intel 的 *Jungle Ruins*，同样采用 CC BY 4.0，复用时请保留原作者署名。[各文件授权与可复制的署名示例](assets/LICENSE.md) |
+| 天空与环境光贴图 | 源自 Poly Haven 的 *Kloofendal 48d Partly Cloudy (Pure Sky)*，由 Greg Zaal 拍摄、Jarod Guest 编辑，采用 CC0。[原始素材](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) |
+| Three.js | 依赖库沿用上游的 MIT 许可证。[Three.js 许可证](https://github.com/mrdoob/three.js/blob/r187/LICENSE) |
