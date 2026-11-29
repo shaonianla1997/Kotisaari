@@ -1,21 +1,41 @@
-# Kotisaari
+# Kotisaari · 科蒂萨里岛
 
-Three.js r187 实时场景。岛屿模型位于 `assets/Kotisaari_Land.glb`，天空贴图和河床数据也在 `assets/`，随仓库一起提交。克隆后可在仓库根目录运行以下命令。
+这是一个可以步行探索的 Three.js 场景，取景自芬兰罗瓦涅米的科蒂萨里岛。岛形、内塘和红色木屋按夏季航拍照片在 Blender 中重建。你可以先从空中看清岛的轮廓，再走进庭院，沿岸观察树影和云层在水面上的倒映。
+
+![WebGPU 实时渲染。左侧为全岛航拍，右侧为树丛间的红色木屋和庭院。](docs/kotisaari-preview.webp)
+
+## 本地运行
+
+需要 Git、Node.js 和 npm。以下命令已在 Node.js 24 上验证。岛屿模型和贴图都随仓库提供。
 
 ```sh
+git clone https://github.com/shaonianla1997/Kotisaari.git
+cd Kotisaari
 npm ci
 npm start
 ```
 
-打开 [本地场景](http://127.0.0.1:4173/)。可用环境变量 `PORT` 更改端口。
+启动后打开 [本地场景](http://127.0.0.1:4173/)。默认使用 WebGPU，浏览器也可以通过 WebGL 2 运行。要比较两种渲染效果，可打开 [WebGL 2 模式](http://127.0.0.1:4173/?backend=webgl)。
 
-- 默认机位对齐 Blender 夏季航拍相机。底部可以切换庭院与内塘视角。
-- 点击「步行漫游」或直接按 WASD，可从木屋庭院以第一人称行走。W 前进、S 后退、A 左移、D 右移，鼠标转向；未锁定鼠标时按住画面拖动转向。Esc 或「退出漫游」恢复进入前的机位。触屏可用屏幕上的 WASD 和拖动转向。
-- WebGPU 路径用官方 `MeshletDrawingPipeline` 绘制地形、建筑、道具与树冠。GLB 的线性顶点色经 TSL 属性读取，共享树冠经过保覆盖率的叶片简化。低矮灌丛和草簇采用双面实例化绘制。
-- 河面与内塘共用动态 TSL 水面，波面法线扰动实时平面反射。河床深度图取自配套 Blender 工程，控制近岸水色。
-- 天空采用 Greg Zaal 拍摄、Jarod Guest 编辑的实拍全景（CC0）。4K 可见天空与 512 像素宽的 HDR 光照贴图由同一份原始 HDRI 转换，太阳方向与场景阴影对齐。[Kloofendal 48d Partly Cloudy (Pure Sky) · Poly Haven](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)
-- 正常视图使用环境光照、方向光阴影、SSGI 和时域抗锯齿。渲染设置可独立比较 SSGI、查看 Meshlet 簇和 GPU 计数、调节风力。
-- WebGL 2 兼容模式保留水面、阴影、环境光照和实例化植被。可访问 [兼容模式](http://127.0.0.1:4173/?backend=webgl) 进行检查。
+## 探索小岛
 
-[Three.js MeshletDrawingPipeline](https://threejs.org/docs/pages/MeshletDrawingPipeline.html) · [Three.js SSGINode](https://threejs.org/docs/pages/SSGINode.html)
+| 操作 | 控制方式 |
+| --- | --- |
+| 环绕观察 | 拖动旋转，滚轮缩放，按住右键拖动平移。底部可切换全岛、木屋庭院和内塘。 |
+| 步行漫游 | 点击「步行漫游」，或直接按 W、A、S、D 进入。W/S 前进后退，A/D 左右平移，移动鼠标转向。 |
+| 触屏漫游 | 点击「步行漫游」，按屏幕方向键移动，拖动画面转向。 |
+| 返回观察视角 | 按 Esc 或点击「退出漫游」，回到进入漫游前的机位。 |
 
+## 渲染实现
+
+- **岛屿与植被**使用 Blender 导出的 GLB。WebGPU 模式用 Three.js r187 的 Meshlet 管线绘制地形、建筑和树冠，草簇与灌木使用实例化绘制。打开「渲染设置」可以显示几何簇并查看提交的三角形数。[模型加载](src/island.js)
+- **水面**使用 Three.js Shading Language（TSL）编写。风力改变波纹对平面反射的扰动，河床深度控制浅滩与深水的颜色。可以在同一机位拖动风力滑块，观察倒影的变化。[水面着色器](src/water.js)
+- **光照**从同一份全天空照片生成可见背景和 HDR 环境光，让天空中的太阳与木屋投影方向一致。WebGPU 模式下可以开关屏幕空间全局光照（SSGI），比较间接光对庭院阴影的影响。[光照与后处理](src/lighting.js)
+
+## 素材与许可
+
+- 天空取自 *Kloofendal 48d Partly Cloudy (Pure Sky)*，由 Greg Zaal 拍摄、Jarod Guest 编辑，采用 CC0。[Poly Haven 素材页](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)
+- 岸边草簇 *Wet-bank Grass B* 的几何体改编自 Intel Sample Library 的 *Jungle Ruins*（2024）。原作署名为 Cristiano Siqueira、Charlene Teets、Sebastian Herholz、Anton Sochenov 和 Anton Kaplanyan。[Intel 素材库](https://www.intel.com/content/www/us/en/developer/topic-technology/graphics-research/samples.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Three.js 采用 MIT 许可证。[Three.js 许可证](https://github.com/mrdoob/three.js/blob/r187/LICENSE)
+
+本仓库的项目代码与原创模型部分尚未指定许可证。
